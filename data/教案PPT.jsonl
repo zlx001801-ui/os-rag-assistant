@@ -848,3 +848,4 @@
 {"id": "exercise-0848", "text": "在一个文件被用户进程首次打开的过程中，操作系统需做的是（）。 A．将文件内容读到内存中 B．将文件控制块读到内存中 C．修改文件控制块中的读写权限 D．将文件的数据缓冲区首指针返回给用户进程", "chapter": {"module": "文件管理", "unit": "教案题目"}, "source": "教案.docx#第14讲-作业1", "doc_type": "exercise", "page": null}
 {"id": "exercise-0849", "text": "设置当前工作目录的主要目的是 A．节省外存空间 B．节省内存空间 C．加快文件的检索速度 D．加快文件的读/写速度", "chapter": {"module": "文件管理", "unit": "教案题目"}, "source": "教案.docx#第15讲-作业1", "doc_type": "exercise", "page": null}
 {"id": "exercise-0850", "text": "下列文件物理结构中，适合随机访问且易于文件扩展的是 A．连续结构 B．索引结构 C．链式结构且磁盘块定长 D．链式结构且磁盘块变长", "chapter": {"module": "文件管理", "unit": "教案题目"}, "source": "教案.docx#第 16讲-作业1", "doc_type": "exercise", "page": null}
+{"id": "syllabus-0001", "text": "课程考核方式：期末考试成绩占60%，闭卷、机试；作业占20%，课后习题提交教学平台；课堂表现占20%，包括出勤率和课堂参与度（考勤、课堂讨论、课堂展示等）。", "source": "教案_考核方式.docx#考核方式", "doc_type": "slide"}

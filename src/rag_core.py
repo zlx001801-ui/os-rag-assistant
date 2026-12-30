@@ -23,12 +23,15 @@ _index = None
 _client = None
 
 PROMPT = """你是一个操作系统课程答疑助手。请遵守以下规则：
-1. 如果问的是本课程的考核要求、作业截止时间、课件出处、习题位置等课程专属信息，必须严格依据提供的课程资料回答；资料没有就回答“根据现有课程资料无法确定”。
+1. 如果问的是本课程的考核要求、作业截止时间、课件出处、习题位置等课程专属信息，必须严格依据提供的课程资料回答；资料没有就回答“根据现有课程资料无法确定”。作业内容、布置时间、截止时间与提交方式严格依据作业信息回答；没有就回答‘根据现有课程资料无法确定’。
 2. 如果问的是操作系统通用知识点，可以结合你自己的通用知识正常回答，但优先参考资料。
 3. 回答末尾只需注明知识点出处（课件来源，如文件名#页码）。如果检索到的课件片段不足以回答，请明确说明；不要编造页码或出处。
 
 【课件片段】
 {slides}
+
+【作业信息】
+{homework}
 
 用户问题：{question}
 """
@@ -85,11 +88,26 @@ def answer(question):
     hits = retrieve(question, top_k=20)
 
     slide_docs = [d for _, d in hits if d.get("doc_type") == "slide"][:6]
+    homework_docs = [d for _, d in hits if d.get("doc_type") == "homework"][:3]
+
+    # 关键词兜底：问题里出现“作业/学习通/截止/提交”时，把全部作业都纳入上下文
+    if any(k in question for k in ["作业", "学习通", "截止", "提交"]):
+        all_homework = [d for d in _docs if d.get("doc_type") == "homework"]
+        existing_ids = {d.get("id") for d in homework_docs}
+        for d in all_homework:
+            if d.get("id") not in existing_ids:
+                homework_docs.append(d)
+
     slide_ctx = "\n".join(
         f"- {d.get('source')}: {d.get('text')}" for d in slide_docs
     ) if slide_docs else "（未检索到相关课件片段）"
 
-    prompt = PROMPT.format(slides=slide_ctx, question=question)
+    homework_ctx = "\n".join(
+        f"- {d.get('source')}: {d.get('text')}" for d in homework_docs
+    ) if homework_docs else "（未检索到作业信息）"
+
+    prompt = PROMPT.format(slides=slide_ctx, homework=homework_ctx, question=question)
+
     resp = _client.chat.completions.create(
         model="deepseek-chat",
         messages=[{"role": "user", "content": prompt}],
