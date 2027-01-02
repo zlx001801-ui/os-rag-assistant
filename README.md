@@ -44,13 +44,17 @@ streamlit run src/app.py
 os_rag_project/
 ├── data/                  # 清洗后的课程资料（JSONL）
 │   ├── 教案PPT.jsonl
-│   └── 期末复习题.jsonl
+│   ├── 期末复习题.jsonl
+│   └── homework.jsonl
 ├── docs/                  # 报告素材、截图
 ├── src/
 │   ├── app.py             # Streamlit 前端入口
 │   ├── rag_core.py        # 数据加载、向量检索、生成逻辑
-│   └── tests/             # 开发过程中的测试脚本
-├── requirements.txt       # Python 依赖
+│   ├── clean.py           # 课件/教案数据清洗
+│   ├── chunk.py           # 章节适配切分
+│   ├── clean_quiz.py      # 题库清洗
+│   └── tests/             # 开发测试脚本
+├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
